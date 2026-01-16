@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Suma y Resta</title>
+    <title>Calculadora básica</title>
     <style>
         .container {
             text-align: center;
@@ -32,7 +32,7 @@
 
 <div class="container">
     <div class="content">
-        <h2 class="h2">Suma y Resta de dos números</h2>
+        <h2 class="h2">Calculadora básica</h2>
 
         <form>
             <div class="input-container">
@@ -44,8 +44,10 @@
                 <input type="text" id="num2">
             </div>
 
-            <input type="button" value="Calcular suma" style="background-color: red;" onclick="calcularSuma()">
+            <input type="button" value="Sumar" onclick="calcularSuma()">
             <input type="button" value="Restar" onclick="calcularResta()">
+            <input type="button" value="Multiplicar" onclick="calcularMultiplicacion()">
+            <input type="button" value="Dividir" onclick="calcularDivision()">
         </form>
 
         <div id="resultado"></div>
@@ -53,35 +55,65 @@
 </div>
 
 <script>
-function calcularSuma() {
+function obtenerNumeros() {
     var num1 = parseFloat(document.getElementById("num1").value);
     var num2 = parseFloat(document.getElementById("num2").value);
+    return { num1, num2 };
+}
 
-    if (!isNaN(num1) && !isNaN(num2)) {
-        document.getElementById("resultado").innerHTML =
-            "El resultado de la suma es: " + (num1 + num2);
+function numerosValidos(num1, num2) {
+    return !isNaN(num1) && !isNaN(num2);
+}
+
+function calcularSuma() {
+    var { num1, num2 } = obtenerNumeros();
+    if (numerosValidos(num1, num2)) {
+        mostrarResultado("suma", num1 + num2);
     } else {
-        document.getElementById("resultado").innerHTML =
-            "Por favor, ingrese dos números válidos.";
+        error();
     }
 }
 
 function calcularResta() {
-    var num1 = parseFloat(document.getElementById("num1").value);
-    var num2 = parseFloat(document.getElementById("num2").value);
-
-    if (!isNaN(num1) && !isNaN(num2)) {
-        document.getElementById("resultado").innerHTML =
-            "El resultado de la resta es: " + (num1 - num2);
+    var { num1, num2 } = obtenerNumeros();
+    if (numerosValidos(num1, num2)) {
+        mostrarResultado("resta", num1 - num2);
     } else {
-        document.getElementById("resultado").innerHTML =
-            "Por favor, ingrese dos números válidos.";
+        error();
     }
+}
+
+function calcularMultiplicacion() {
+    var { num1, num2 } = obtenerNumeros();
+    if (numerosValidos(num1, num2)) {
+        mostrarResultado("multiplicación", num1 * num2);
+    } else {
+        error();
+    }
+}
+
+function calcularDivision() {
+    var { num1, num2 } = obtenerNumeros();
+    if (!numerosValidos(num1, num2)) {
+        error();
+    } else if (num2 === 0) {
+        document.getElementById("resultado").innerHTML =
+            "Error: no se puede dividir entre 0.";
+    } else {
+        mostrarResultado("división", num1 / num2);
+    }
+}
+
+function mostrarResultado(operacion, valor) {
+    document.getElementById("resultado").innerHTML =
+        "El resultado de la " + operacion + " es: " + valor;
+}
+
+function error() {
+    document.getElementById("resultado").innerHTML =
+        "Por favor, ingrese dos números válidos.";
 }
 </script>
 
 </body>
 </html>
-
-
-
