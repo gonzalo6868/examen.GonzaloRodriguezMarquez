@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Suma y Resta</title>
+    <title>Calculadora básica</title>
     <style>
         .container {
             text-align: center;
@@ -32,7 +32,7 @@
 
 <div class="container">
     <div class="content">
-        <h2 class="h2">Suma y Resta de dos números</h2>
+        <h2 class="h2">Suma, Resta y Multiplicación</h2>
 
         <form>
             <div class="input-container">
@@ -44,8 +44,9 @@
                 <input type="text" id="num2">
             </div>
 
-            <input type="button" value="Calcular suma" style="background-color: red;" onclick="calcularSuma()">
+            <input type="button" value="Sumar" onclick="calcularSuma()">
             <input type="button" value="Restar" onclick="calcularResta()">
+            <input type="button" value="Multiplicar" onclick="calcularMultiplicacion()">
         </form>
 
         <div id="resultado"></div>
@@ -78,10 +79,20 @@ function calcularResta() {
             "Por favor, ingrese dos números válidos.";
     }
 }
+
+function calcularMultiplicacion() {
+    var num1 = parseFloat(document.getElementById("num1").value);
+    var num2 = parseFloat(document.getElementById("num2").value);
+
+    if (!isNaN(num1) && !isNaN(num2)) {
+        document.getElementById("resultado").innerHTML =
+            "El resultado de la multiplicación es: " + (num1 * num2);
+    } else {
+        document.getElementById("resultado").innerHTML =
+            "Por favor, ingrese dos números válidos.";
+    }
+}
 </script>
 
 </body>
 </html>
-
-
-
